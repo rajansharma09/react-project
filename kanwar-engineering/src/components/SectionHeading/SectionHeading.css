@@ -1,0 +1,32 @@
+.section-heading { margin-bottom: 48px; }
+.section-heading--center { text-align: center; }
+.section-heading--center .section-heading__subtitle { margin: 0 auto; }
+
+.section-heading__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.section-heading__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.section-heading--light .section-heading__title { color: #fff; }
+.section-heading--light .section-heading__subtitle { color: rgba(255,255,255,0.75); }
+
+.section-heading__subtitle {
+  font-size: 1rem;
+  color: var(--text-light);
+  max-width: 560px;
+  line-height: 1.7;
+}
