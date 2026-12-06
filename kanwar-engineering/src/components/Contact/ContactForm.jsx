@@ -87,11 +87,12 @@ export default function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit} noValidate>
+      <p className="contact-form__intro">Tell us a little about the brief and we&apos;ll route your enquiry to the right engineering specialist.</p>
       <div className="contact-form__row">
         <div className="contact-form__field">
           <label htmlFor="name">Full Name *</label>
-          <input id="name" name="name" type="text" value={form.name} onChange={handleChange} placeholder="Your full name" />
-          {errors.name && <span className="contact-form__error">{errors.name}</span>}
+          <input id="name" name="name" type="text" value={form.name} onChange={handleChange} placeholder="Your full name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />
+          {errors.name && <span id="name-error" className="contact-form__error">{errors.name}</span>}
         </div>
         <div className="contact-form__field">
           <label htmlFor="company">Company / Organisation</label>
@@ -101,13 +102,13 @@ export default function ContactForm() {
       <div className="contact-form__row">
         <div className="contact-form__field">
           <label htmlFor="email">Email Address *</label>
-          <input id="email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="your@email.com" />
-          {errors.email && <span className="contact-form__error">{errors.email}</span>}
+          <input id="email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="your@email.com" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} />
+          {errors.email && <span id="email-error" className="contact-form__error">{errors.email}</span>}
         </div>
         <div className="contact-form__field">
           <label htmlFor="phone">Phone Number *</label>
-          <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+91 XXXXX XXXXX" />
-          {errors.phone && <span className="contact-form__error">{errors.phone}</span>}
+          <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+91 XXXXX XXXXX" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'phone-error' : undefined} />
+          {errors.phone && <span id="phone-error" className="contact-form__error">{errors.phone}</span>}
         </div>
       </div>
       <div className="contact-form__row">
@@ -117,20 +118,20 @@ export default function ContactForm() {
         </div>
         <div className="contact-form__field">
           <label htmlFor="service">Service Required *</label>
-          <select id="service" name="service" value={form.service} onChange={handleChange}>
+          <select id="service" name="service" value={form.service} onChange={handleChange} aria-invalid={Boolean(errors.service)} aria-describedby={errors.service ? 'service-error' : undefined}>
             <option value="">Select a service</option>
             {serviceOptions.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
-          {errors.service && <span className="contact-form__error">{errors.service}</span>}
+          {errors.service && <span id="service-error" className="contact-form__error">{errors.service}</span>}
         </div>
       </div>
       <div className="contact-form__field">
         <label htmlFor="message">Project Details / Message *</label>
-        <textarea id="message" name="message" rows={5} value={form.message} onChange={handleChange} placeholder="Briefly describe your project or enquiry..." />
-        {errors.message && <span className="contact-form__error">{errors.message}</span>}
+        <textarea id="message" name="message" rows={5} value={form.message} onChange={handleChange} placeholder="Briefly describe your project or enquiry..." aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} />
+        {errors.message && <span id="message-error" className="contact-form__error">{errors.message}</span>}
       </div>
       {submitError && <p className="contact-form__error" role="alert">{submitError}</p>}
-      <button type="submit" className="btn btn--primary contact-form__submit" disabled={isSubmitting}>
+      <button type="submit" className="btn btn--primary contact-form__submit" disabled={isSubmitting} aria-busy={isSubmitting}>
         {isSubmitting ? 'Sending...' : 'Send Enquiry'} <Send size={16} />
       </button>
     </form>

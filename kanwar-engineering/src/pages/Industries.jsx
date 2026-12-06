@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import SectionHeading from '../components/SectionHeading/SectionHeading';
 import Industries from '../components/Industries/Industries';
 import CTA from '../components/CTA/CTA';
 import './PageStyles.css';

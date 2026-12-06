@@ -1,0 +1,42 @@
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 9999;
+  background: rgba(0,229,255,0.08);
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--electric-blue), var(--energy-cyan));
+  transform-origin: left;
+  box-shadow: 0 0 8px rgba(0,229,255,0.5);
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  z-index: 500;
+  width: 42px; height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--energy-cyan);
+  box-shadow: 0 0 16px rgba(0,229,255,0.1), var(--shadow-md);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.back-to-top--visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  box-shadow: 0 0 24px rgba(0,229,255,0.3), var(--shadow-md);
+  border-color: var(--energy-cyan);
+}

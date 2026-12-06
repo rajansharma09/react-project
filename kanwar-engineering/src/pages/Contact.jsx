@@ -6,7 +6,9 @@ import './Contact.css';
 
 const contactInfo = [
   { icon: MapPin, label: "Office Address", value: "[Office Address Placeholder]\nNew Delhi, India — 110001" },
-  { icon: Phone, label: "Phone", value: "+91 12345 67890", href: "tel:+911234567890" },
+  { icon: Phone, label: "Phone", value: "+91 9039481286"
+    
+    , href: "tel:+919039481286"},
   { icon: Mail, label: "Email", value: "rajan231155cst@sdbc.ac.in", href: "mailto:rajan231155cst@sdbc.ac.in" },
   { icon: Clock, label: "Business Hours", value: "Monday – Friday: 9:00 AM – 6:00 PM IST" },
 ];

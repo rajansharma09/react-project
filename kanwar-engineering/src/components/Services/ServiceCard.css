@@ -1,61 +1,85 @@
 .service-card {
-  background: #fff;
+  position: relative;
+  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 32px 28px;
+  padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-  position: relative;
+  gap: 0.75rem;
   overflow: hidden;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
-.service-card::before {
-  content: '';
+.service-card__glow {
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--transition);
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0,229,255,0.07), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
 }
 
 .service-card:hover {
+  border-color: var(--border-strong);
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-  border-color: transparent;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 24px rgba(0,229,255,0.08);
 }
+.service-card:hover .service-card__glow { opacity: 1; }
 
-.service-card:hover::before { transform: scaleX(1); }
+/* Corner brackets */
+.service-card__corner-tl,
+.service-card__corner-br {
+  position: absolute;
+  width: 10px; height: 10px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.service-card__corner-tl {
+  top: 8px; left: 8px;
+  border-top: 1.5px solid var(--energy-cyan);
+  border-left: 1.5px solid var(--energy-cyan);
+}
+.service-card__corner-br {
+  bottom: 8px; right: 8px;
+  border-bottom: 1.5px solid var(--energy-cyan);
+  border-right: 1.5px solid var(--energy-cyan);
+}
+.service-card:hover .service-card__corner-tl,
+.service-card:hover .service-card__corner-br { opacity: 1; }
+
+.service-card__top { display: flex; align-items: flex-start; }
 
 .service-card__icon {
-  width: 52px; height: 52px;
-  background: rgba(26, 58, 107, 0.08);
-  border-radius: var(--radius-md);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--primary);
-  transition: background var(--transition), color var(--transition);
+  width: 46px; height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(22,119,255,0.1);
+  border: 1px solid rgba(22,119,255,0.2);
+  border-radius: var(--radius-sm);
+  color: var(--energy-cyan);
   flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
 }
-
 .service-card:hover .service-card__icon {
-  background: var(--primary);
-  color: #fff;
+  background: rgba(0,229,255,0.12);
+  border-color: var(--energy-cyan);
+  box-shadow: 0 0 16px rgba(0,229,255,0.2);
 }
 
 .service-card__title {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--text-dark);
+  color: var(--text-primary);
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .service-card__desc {
-  font-size: 0.875rem;
-  color: var(--text-light);
+  font-size: 0.82rem;
+  color: var(--text-body);
   line-height: 1.65;
   flex: 1;
 }
@@ -63,12 +87,14 @@
 .service-card__link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--primary);
-  margin-top: 4px;
-  transition: gap var(--transition), color var(--transition);
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  transition: color var(--transition), gap var(--transition);
 }
-
-.service-card__link:hover { color: var(--accent); gap: 10px; }
+.service-card__link:hover { color: var(--energy-cyan); gap: 0.65rem; }

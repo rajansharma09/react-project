@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Zap, MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
+import { Zap, MapPin, Phone, Mail } from 'lucide-react';
 import { services } from '../../data/services';
 import './Footer.css';
 
-export default function Footer() {
-  const year = new Date().getFullYear();
+const year = new Date().getFullYear();
 
+export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer__main">
@@ -15,16 +15,16 @@ export default function Footer() {
             <Link to="/" className="footer__logo">
               <span className="footer__logo-icon"><Zap size={20} /></span>
               <span className="footer__logo-text">
-                <span className="footer__logo-main">KANWAR</span>
-                <span className="footer__logo-sub">ENGINEERING</span>
+                <span className="footer__logo-main">RAJAN SHARMA</span>
+                <span className="footer__logo-sub">Power Engineering</span>
               </span>
             </Link>
             <p className="footer__tagline">
-              Specialist electrical and power engineering consultancy serving India's industrial and infrastructure sectors.
+              Specialist electrical and power engineering consultancy for India&apos;s industrial and infrastructure sectors.
             </p>
             <div className="footer__social">
-              <a href="#" aria-label="LinkedIn" className="footer__social-link"><ExternalLink size={16} />LinkedIn</a>
-              <a href="#" aria-label="Twitter" className="footer__social-link"><ExternalLink size={16} />Twitter</a>
+              <a href="mailto:rajan231155cst@sdbc.ac.in" className="footer__social-link"><Mail size={14} />Email us</a>
+              <a href="tel:+911234567890" className="footer__social-link"><Phone size={14} />Call us</a>
             </div>
           </div>
 
@@ -58,15 +58,15 @@ export default function Footer() {
             <ul className="footer__contact-list">
               <li>
                 <MapPin size={15} />
-                <span>[Office Address Placeholder]<br />New Delhi, India — 110001</span>
+                <span>[Office Address Placeholder]<br />INDORE, INDIA — 453441</span>
               </li>
               <li>
                 <Phone size={15} />
-                <a href="tel:+911234567890" className="footer__link">+91 12345 67890</a>
+                <a href="tel:+919039481286" className="footer__link">+91 9039481286</a>
               </li>
               <li>
                 <Mail size={15} />
-                <a href="mailto:info@kanwarengineering.in" className="footer__link">info@kanwarengineering.in</a>
+                <a href="mailto:rajan231155cst@sdbc.ac.in" className="footer__link">rajan231155cst@sdbc.ac.in</a>
               </li>
             </ul>
           </div>
@@ -75,7 +75,7 @@ export default function Footer() {
 
       <div className="footer__bottom">
         <div className="container footer__bottom-inner">
-          <p>© {year} Kanwar Engineering Ltd. All rights reserved.</p>
+          <p>© {year} Rajan Sharma Power Engineering. All rights reserved.</p>
           <p className="footer__disclaimer">
             Designed with applicable Indian and international electrical standards in mind.
           </p>

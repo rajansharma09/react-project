@@ -8,13 +8,18 @@ export default function ServiceCard({ icon, title, description, slug }) {
   const Icon = iconMap[icon] || Zap;
   return (
     <article className="service-card">
-      <div className="service-card__icon">
-        <Icon size={26} />
+      <div className="service-card__glow" aria-hidden="true" />
+      <div className="service-card__top">
+        <div className="service-card__icon">
+          <Icon size={22} strokeWidth={1.8} />
+        </div>
+        <div className="service-card__corner-tl" />
+        <div className="service-card__corner-br" />
       </div>
       <h3 className="service-card__title">{title}</h3>
       <p className="service-card__desc">{description}</p>
       <Link to={`/services/${slug}`} className="service-card__link">
-        Learn More <ArrowRight size={14} />
+        Learn More <ArrowRight size={13} />
       </Link>
     </article>
   );

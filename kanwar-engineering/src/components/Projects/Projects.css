@@ -1,18 +1,12 @@
+.projects { background: rgba(5,11,20,0.78); }
+
 .projects__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  gap: 1.5rem;
 }
 
-.projects__cta {
-  text-align: center;
-  margin-top: 48px;
-}
+.projects__cta { text-align: center; margin-top: 3rem; }
 
-@media (max-width: 1024px) {
-  .projects__grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 640px) {
-  .projects__grid { grid-template-columns: 1fr; }
-}
+@media (max-width: 1024px) { .projects__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .projects__grid { grid-template-columns: 1fr; } }
