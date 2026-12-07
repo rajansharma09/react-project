@@ -20,7 +20,7 @@ const serviceOptions = [
 
 const initialForm = { name: '', company: '', email: '', phone: '', location: '', service: '', message: '' };
 const WEB3FORMS_KEY = '630f3fd5-2c6d-4842-b72d-2b940a15c70f'; 
-const contactEmail = 'rajan231155cst@sdbc.ac.in';
+
 
 export default function ContactForm() {
   const [form, setForm] = useState(initialForm);
