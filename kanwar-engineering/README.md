@@ -1,16 +1,31 @@
-# React + Vite
+# Tejas Power Engineering
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Engineering guide web search
 
-Currently, two official plugins are available:
+The engineering guide uses the OpenAI Responses API with its `web_search` tool. Answers include links to the web sources used. The API key is read only by the Vercel server function at `api/assistant.js`; it is never sent to the browser.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Configure Vercel
 
-## React Compiler
+1. Create an OpenAI API key in the OpenAI platform. API usage and web search may incur charges.
+2. In the Vercel project, open **Settings → Environment Variables** and add `OPENAI_API_KEY`. Keep the key private; do not add it to frontend `VITE_*` variables.
+3. Optionally add `OPENAI_MODEL` to select another Responses API model that supports web search. The default is `gpt-4.1-mini`.
+4. Redeploy the project. Open the Engineering guide and confirm its status shows **Live web search**.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The website's Vercel project must deploy the `api/assistant.js` function along with the Vite frontend. The SPA rewrite intentionally excludes `/api/*`.
 
-## Expanding the Oxlint configuration
+### Local development
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Create an ignored `.env.local` file in the project directory with your OpenAI key:
+
+```env
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=gpt-4.1-mini
+```
+
+Then run `npx vercel dev`. The regular Vite dev server does not run Vercel Functions, so `/api/assistant` will not be available through `npm run dev`.
+
+### Privacy and operational notes
+
+Questions and recent chat context are sent to OpenAI to produce answers. The guide tells visitors not to include confidential project details and limits the amount of submitted text. Never expose the API key in client-side code.
+
+Web search and model calls can incur charges. Set API usage limits and alerts, monitor function usage, and configure an appropriate server-side rate limit before promoting the public endpoint. The guide provides general educational information, not project-specific electrical designs or safety instructions; visitors should consult a qualified engineer for real projects.

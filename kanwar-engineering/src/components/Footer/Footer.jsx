@@ -24,7 +24,7 @@ export default function Footer() {
             </p>
             <div className="footer__social">
               <a href="mailto:rajan231155cst@sdbc.ac.in" className="footer__social-link"><Mail size={14} />Email us</a>
-              <a href="tel:+911234567890" className="footer__social-link"><Phone size={14} />Call us</a>
+              <a href="tel:+919039481286" className="footer__social-link"><Phone size={14} />Call us</a>
             </div>
           </div>
 
@@ -58,7 +58,7 @@ export default function Footer() {
             <ul className="footer__contact-list">
               <li>
                 <MapPin size={15} />
-                <span>[Office Address Placeholder]<br />INDORE, INDIA — 453441</span>
+                <span>Serving clients across 12+ Indian states</span>
               </li>
               <li>
                 <Phone size={15} />

@@ -19,8 +19,7 @@ const serviceOptions = [
 ];
 
 const initialForm = { name: '', company: '', email: '', phone: '', location: '', service: '', message: '' };
-const WEB3FORMS_KEY = '630f3fd5-2c6d-4842-b72d-2b940a15c70f'; 
-
+const WEB3FORMS_KEY = '630f3fd5-2c6d-4842-b72d-2b940a15c70f'; // get free key at web3forms.com using rajan231155cst@sdbc.ac.in
 
 export default function ContactForm() {
   const [form, setForm] = useState(initialForm);
@@ -52,19 +51,19 @@ export default function ContactForm() {
     setIsSubmitting(true);
     setSubmitError('');
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New enquiry from ${form.name}`,
+          from_name: form.name,
+          replyto: form.email,
           ...form,
-          _subject: `New enquiry from ${form.name}`,
-          _replyto: form.email,
         }),
       });
       const result = await response.json();
-      if (!response.ok || result.success === 'false') {
-        throw new Error('The message could not be sent. Please try again.');
-      }
+      if (!result.success) throw new Error(result.message);
       setSubmitted(true);
     } catch {
       setSubmitError('We could not send your message. Please try again or email rajan231155cst@sdbc.ac.in.');

@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle, Award, Users, Target, X, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeading from '../components/SectionHeading/SectionHeading';
 import Stats from '../components/Stats/Stats';
 import CTA from '../components/CTA/CTA';
-import './PageStyles.css';
 import './About.css';
 
 const values = [
@@ -92,7 +91,47 @@ const values = [
 ];
 
 function ValueModal({ value, onClose }) {
-  const { icon: Icon, title, detail } = value;
+  const { icon: Icon, detail } = value;
+  const panelRef = useRef(null);
+  const closeButtonRef = useRef(null);
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusable = panel.querySelectorAll(
+        'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable.length) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    closeButtonRef.current?.focus();
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   return (
     <motion.div
       className="value-modal-backdrop"
@@ -101,25 +140,27 @@ function ValueModal({ value, onClose }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
       onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
     >
       <motion.div
+        ref={panelRef}
         className="value-modal-panel"
         initial={{ opacity: 0, y: 36, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.97 }}
         transition={{ duration: 0.28, ease: [0.2, 0.75, 0.25, 1] }}
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="value-modal-title"
+        tabIndex={-1}
       >
-        <button className="value-modal-close" onClick={onClose} aria-label="Close"><X size={18} /></button>
+        <button ref={closeButtonRef} className="value-modal-close" onClick={onClose} aria-label="Close"><X size={18} /></button>
 
         <div className="value-modal-header">
           <div className="value-modal-icon"><Icon size={26} /></div>
           <div>
             <p className="value-modal-eyebrow">Our Approach</p>
-            <h2 className="value-modal-title">{detail.heading}</h2>
+            <h2 id="value-modal-title" className="value-modal-title">{detail.heading}</h2>
           </div>
         </div>
 
@@ -147,6 +188,7 @@ function ValueModal({ value, onClose }) {
 
 export default function About() {
   const [activeValue, setActiveValue] = useState(null);
+  const previousFocusRef = useRef(null);
 
   useEffect(() => {
     const els = document.querySelectorAll('.reveal');
@@ -160,9 +202,20 @@ export default function About() {
 
   // Lock scroll when modal open
   useEffect(() => {
-    document.body.style.overflow = activeValue ? 'hidden' : '';
+    if (!activeValue) {
+      document.body.style.overflow = '';
+      previousFocusRef.current?.focus();
+      return undefined;
+    }
+
+    document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = ''; };
   }, [activeValue]);
+
+  const openValue = (value) => {
+    previousFocusRef.current = document.activeElement;
+    setActiveValue(value);
+  };
 
   return (
     <main>
@@ -210,7 +263,7 @@ export default function About() {
                 <button
                   key={v.title}
                   className="value-card value-card--clickable reveal"
-                  onClick={() => setActiveValue(v)}
+                  onClick={() => openValue(v)}
                   aria-label={`Learn more about ${v.title}`}
                 >
                   <div className="value-card__icon"><Icon size={26} /></div>

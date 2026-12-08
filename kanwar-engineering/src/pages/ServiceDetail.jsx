@@ -5,8 +5,6 @@ import { services } from '../data/services';
 import CTA from '../components/CTA/CTA';
 import SectionHeading from '../components/SectionHeading/SectionHeading';
 import ServiceCard from '../components/Services/ServiceCard';
-import './PageStyles.css';
-import './ServiceDetail.css';
 
 const iconMap = { Zap, Cpu, Building2, Shield, Activity, Sun, BarChart2, AlertTriangle, ClipboardCheck, Network, Factory, FileText };
 

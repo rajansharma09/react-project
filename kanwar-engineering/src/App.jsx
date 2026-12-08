@@ -1,20 +1,21 @@
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import SiteUtilities from './components/SiteUtilities/SiteUtilities';
-import ElectricCursor from './components/ElectricCursor/ElectricCursor';
+import AssistantWidget from './components/AssistantWidget/AssistantWidget';
 import GlobalElectricBg from './components/ElectricCanvas/GlobalElectricBg';
 import { StartProjectProvider } from './context/StartProjectContext';
-import Home from './pages/Home';
-import About from './pages/About';
-import ServicesPage from './pages/Services';
-import ServiceDetail from './pages/ServiceDetail';
-import IndustriesPage from './pages/Industries';
-import ProjectsPage from './pages/Projects';
-import Contact from './pages/Contact';
 import './App.css';
+
+const Home = lazy(() => import('./pages/Home'));
+const About = lazy(() => import('./pages/About'));
+const ServicesPage = lazy(() => import('./pages/Services'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const IndustriesPage = lazy(() => import('./pages/Industries'));
+const ProjectsPage = lazy(() => import('./pages/Projects'));
+const Contact = lazy(() => import('./pages/Contact'));
 
 const pageTitles = {
   '/': 'Power Engineering Solutions',
@@ -50,24 +51,35 @@ function NotFound() {
   );
 }
 
+function RouteLoading() {
+  return (
+    <div className="route-loading" role="status">
+      <span className="route-loading__indicator" />
+      <span className="route-loading__label">Loading page</span>
+    </div>
+  );
+}
+
 function Layout() {
   return (
     <>
       <ScrollAndMeta />
       <GlobalElectricBg />
-      <ElectricCursor />
       <SiteUtilities />
+      <AssistantWidget />
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/services/:slug" element={<ServiceDetail />} />
-        <Route path="/industries" element={<IndustriesPage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Suspense fallback={<RouteLoading />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
+          <Route path="/industries" element={<IndustriesPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
       <Footer />
     </>
   );

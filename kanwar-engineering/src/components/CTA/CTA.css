@@ -1,8 +1,7 @@
 .cta-section {
   position: relative;
-  padding: 6rem 0;
+  padding: 7rem 0;
   overflow: hidden;
-  background: rgba(13,27,46,0.85);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   z-index: 1;
@@ -12,8 +11,8 @@
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--energy-cyan), transparent);
-  box-shadow: 0 0 20px rgba(0,229,255,0.3);
+  background: linear-gradient(90deg, transparent, var(--violet), var(--electric-blue), var(--energy-cyan), transparent);
+  opacity: 0.7;
 }
 
 .cta-section__bg {
@@ -23,37 +22,63 @@
 .cta-section__bg img {
   width: 100%; height: 100%;
   object-fit: cover;
-  filter: grayscale(0.7) brightness(0.25);
+  filter: grayscale(0.75) brightness(0.2) saturate(0.5);
 }
 .cta-section__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(5,11,20,0.95), rgba(10,20,34,0.88));
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(26,127,255,0.08), transparent 65%),
+    linear-gradient(135deg, rgba(1,8,18,0.96), rgba(5,13,28,0.92));
 }
 
 .cta-section__content {
   position: relative;
   z-index: 1;
   text-align: center;
-  max-width: 640px;
+  max-width: 660px;
   margin: 0 auto;
+}
+
+.cta-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--energy-cyan);
+}
+.cta-section__eyebrow::before,
+.cta-section__eyebrow::after {
+  content: '';
+  display: block;
+  width: 24px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--energy-cyan));
+  box-shadow: 0 0 6px var(--energy-cyan);
+}
+.cta-section__eyebrow::after {
+  background: linear-gradient(90deg, var(--energy-cyan), transparent);
 }
 
 .cta-section__title {
   font-family: var(--font-heading);
-  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.9rem, 3.8vw, 2.8rem);
   font-weight: 700;
   color: var(--text-primary);
-  letter-spacing: -0.02em;
-  margin-bottom: 1rem;
-  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.1rem;
+  line-height: 1.15;
 }
 
 .cta-section__subtitle {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--text-body);
-  line-height: 1.75;
-  margin-bottom: 2.25rem;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  font-family: var(--font-body);
 }
 
 .cta-section__actions {
@@ -64,6 +89,7 @@
 }
 
 @media (max-width: 480px) {
-  .cta-section { padding: 4rem 0; }
+  .cta-section { padding: 5rem 0; }
   .cta-section__actions { flex-direction: column; align-items: center; }
+  .cta-section__actions .btn { width: 100%; justify-content: center; }
 }

@@ -3,40 +3,42 @@
   top: 0; left: 0; right: 0;
   height: 2px;
   z-index: 9999;
-  background: rgba(0,229,255,0.08);
+  background: rgba(0,240,255,0.06);
   pointer-events: none;
 }
 .scroll-progress span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--electric-blue), var(--energy-cyan));
+  background: linear-gradient(90deg, var(--violet), var(--electric-blue), var(--energy-cyan));
   transform-origin: left;
-  box-shadow: 0 0 8px rgba(0,229,255,0.5);
+  box-shadow: 0 0 12px rgba(0,240,255,0.6), 0 0 4px rgba(123,95,255,0.4);
 }
 
 .back-to-top {
   position: fixed;
   bottom: 2rem; right: 2rem;
   z-index: 500;
-  width: 42px; height: 42px;
+  width: 44px; height: 44px;
   display: grid;
   place-items: center;
-  background: var(--bg-surface);
+  background: linear-gradient(145deg, var(--bg-surface) 0%, var(--bg-card) 100%);
   border: 1px solid var(--border-strong);
   border-radius: 50%;
   color: var(--energy-cyan);
-  box-shadow: 0 0 16px rgba(0,229,255,0.1), var(--shadow-md);
+  box-shadow: 0 0 20px rgba(0,240,255,0.1), var(--shadow-md);
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(16px) scale(0.9);
   pointer-events: none;
-  transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+  transition: opacity var(--transition), transform var(--transition-spring), box-shadow var(--transition), border-color var(--transition);
+  backdrop-filter: blur(12px);
 }
 .back-to-top--visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   pointer-events: auto;
 }
 .back-to-top:hover {
-  box-shadow: 0 0 24px rgba(0,229,255,0.3), var(--shadow-md);
+  box-shadow: 0 0 32px rgba(0,240,255,0.3), var(--shadow-md);
   border-color: var(--energy-cyan);
+  transform: translateY(-2px) scale(1.05);
 }

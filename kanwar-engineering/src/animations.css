@@ -1,0 +1,129 @@
+/* ═══════════════════════════════════════════════════════════════
+   AWWWARDS-GRADE ANIMATION PRIMITIVES
+   Import once in main.jsx — used across every component
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Respect reduced motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade, .anim-up, .anim-left, .anim-right,
+  .anim-scale, .anim-clip, .word-wrap,
+  [data-stagger] { transition: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
+
+/* ── Base: hidden state ─────────────────────────────────────── */
+.anim-fade   { opacity: 0; transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1); }
+.anim-up     { opacity: 0; transform: translateY(40px); transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1); }
+.anim-left   { opacity: 0; transform: translateX(-36px); transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1); }
+.anim-right  { opacity: 0; transform: translateX(36px); transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1); }
+.anim-scale  { opacity: 0; transform: scale(0.92); transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1); }
+.anim-clip   {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s cubic-bezier(0.76,0,0.24,1);
+}
+
+/* ── Visible state ──────────────────────────────────────────── */
+.anim-fade.is-visible,
+.anim-up.is-visible,
+.anim-left.is-visible,
+.anim-right.is-visible,
+.anim-scale.is-visible  { opacity: 1; transform: none; }
+.anim-clip.is-visible   { clip-path: inset(0 0 0% 0); }
+
+/* ── Stagger children ───────────────────────────────────────── */
+[data-stagger] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
+}
+[data-stagger].is-visible { opacity: 1; transform: none; }
+
+/* ── Word-by-word reveal ────────────────────────────────────── */
+.word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: inherit;
+}
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.word--visible { opacity: 1; transform: translateY(0); }
+
+/* ── Line clip reveal (for big headings) ────────────────────── */
+.line-wrap {
+  display: block;
+  overflow: hidden;
+  line-height: 1.05;
+}
+.line-inner {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 1s cubic-bezier(0.76,0,0.24,1);
+}
+.line-inner.is-visible { transform: translateY(0); }
+
+/* ── Delay utilities ────────────────────────────────────────── */
+.d-100  { transition-delay: 100ms !important; }
+.d-150  { transition-delay: 150ms !important; }
+.d-200  { transition-delay: 200ms !important; }
+.d-300  { transition-delay: 300ms !important; }
+.d-400  { transition-delay: 400ms !important; }
+.d-500  { transition-delay: 500ms !important; }
+.d-600  { transition-delay: 600ms !important; }
+
+/* ── Magnetic button wrapper ────────────────────────────────── */
+.magnet-wrap {
+  display: inline-flex;
+  transition: transform 0.55s cubic-bezier(0.16,1,0.3,1);
+  will-change: transform;
+}
+
+/* ── Tilt card ──────────────────────────────────────────────── */
+.tilt-card {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), box-shadow 0.6s ease;
+}
+
+/* ── Shimmer loader ─────────────────────────────────────────── */
+@keyframes shimmer-sweep {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg,
+    var(--text-primary) 0%,
+    var(--energy-cyan) 40%,
+    var(--text-primary) 60%,
+    var(--text-primary) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-sweep 3.5s linear infinite;
+}
+
+/* ── Cinematic page enter ───────────────────────────────────── */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: page-enter 0.65s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ── Horizontal scroll marquee ──────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }

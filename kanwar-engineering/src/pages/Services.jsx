@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import SectionHeading from '../components/SectionHeading/SectionHeading';
 import ServiceCard from '../components/Services/ServiceCard';
+import ServiceFinder from '../components/ServiceFinder/ServiceFinder';
 import CTA from '../components/CTA/CTA';
 import { services } from '../data/services';
-import './PageStyles.css';
 
 export default function ServicesPage() {
   useEffect(() => {
@@ -38,6 +38,7 @@ export default function ServicesPage() {
             subtitle="From power system studies to full project engineering, our team delivers technically rigorous solutions aligned with Indian and international standards."
             align="center"
           />
+          <ServiceFinder />
           <div className="services-page__grid">
             {services.map((s) => <ServiceCard key={s.id} {...s} />)}
           </div>

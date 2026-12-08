@@ -1,11 +1,9 @@
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading/SectionHeading';
 import ContactForm from '../components/Contact/ContactForm';
-import './PageStyles.css';
-import './Contact.css';
 
 const contactInfo = [
-  { icon: MapPin, label: "Office Address", value: "[Office Address Placeholder]\nNew Delhi, India — 110001" },
+  { icon: MapPin, label: "Service Area", value: "Projects delivered across 12+ Indian states" },
   { icon: Phone, label: "Phone", value: "+91 9039481286"
     
     , href: "tel:+919039481286"},

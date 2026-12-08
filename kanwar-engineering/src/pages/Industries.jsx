@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import Industries from '../components/Industries/Industries';
 import CTA from '../components/CTA/CTA';
-import './PageStyles.css';
 
 export default function IndustriesPage() {
   useEffect(() => {

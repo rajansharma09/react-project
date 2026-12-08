@@ -5,7 +5,6 @@ import ProjectCard from '../components/Projects/ProjectCard';
 import CTA from '../components/CTA/CTA';
 import { projects } from '../data/projects';
 import { useStartProject } from '../context/StartProjectContext';
-import './PageStyles.css';
 import './Projects.css';
 
 export default function ProjectsPage() {
